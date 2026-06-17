@@ -34,10 +34,22 @@ TextColumn::make('products_count')
             ->filters([
                 //
             ])
-            ->recordActions([
-                ViewAction::make(),
-                EditAction::make(),
+           
+
+    ->recordActions([
+
+    \Filament\Actions\Action::make('lihat_menu')
+        ->label('Lihat Menu')
+        ->icon('heroicon-o-eye')
+        ->url(fn ($record) =>
+            route('filament.admin.resources.products.index', [
+                'category_id' => $record->id,
             ])
+        ),
+
+    EditAction::make(),
+
+])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),

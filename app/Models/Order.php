@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use App\Models\OrderDetail;
+use App\Models\Payment;
 
 class Order extends Model
 {
@@ -14,6 +15,11 @@ class Order extends Model
         'total_harga',
         'status',
     ];
+
+    public function payment()
+{
+    return $this->hasOne(Payment::class);
+}
 
     public function user()
     {

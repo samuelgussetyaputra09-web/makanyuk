@@ -21,14 +21,18 @@ public static function configure(Table $table): Table
                 ->searchable(),
 
             TextColumn::make('user.name')
-                ->label('Pelanggan')
-                ->searchable()
-                ->sortable(),
+    ->label('Pelanggan')
+    ->searchable()
+    ->sortable(),
 
-            TextColumn::make('tanggal_order')
-                ->label('Tanggal Order')
-                ->dateTime('d M Y H:i')
-                ->sortable(),
+TextColumn::make('order_details_count')
+    ->counts('orderDetails')
+    ->label('Jumlah Item'),
+
+TextColumn::make('tanggal_order')
+    ->label('Tanggal Order')
+    ->dateTime('d M Y H:i')
+    ->sortable(),
 
             TextColumn::make('total_harga')
                 ->label('Total Bayar')

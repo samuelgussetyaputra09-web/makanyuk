@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Products\Schemas;
 use Filament\Schemas\Schema;
 use Filament\Forms;
 
+
 class ProductForm
 {
     public static function configure(Schema $schema): Schema
